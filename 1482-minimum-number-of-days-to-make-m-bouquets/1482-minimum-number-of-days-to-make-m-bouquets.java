@@ -1,12 +1,15 @@
 class Solution {
     public int minDays(int[] bloomDay, int m, int k) {
-        if (bloomDay.length < (m * k))
+        if ( ((long) m * k) > bloomDay.length)
             return -1;
-
-        int low = 1, high = 0;
+        int high = 0;
         int ans = -1;
         for (int b : bloomDay)
             high = Math.max(b, high);
+        int low = high;
+        for (int b : bloomDay){
+            low = Math.min(b,low);
+        }
 
         while (low <= high) {
             int mid = low + (high - low) / 2;
@@ -31,7 +34,7 @@ class Solution {
             }
             if(fCount >= k ){
                 fCount = 0 ;
-                bCount++;
+                if (++bCount >= m) return true;
             }
         }
         return bCount >= m;
