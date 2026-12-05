@@ -12,7 +12,9 @@ class Solution {
                     ans = n;
                     count++;
                 }
-                count--;
+                else{
+                    count--;
+                }
             }
         }
         return ans;
