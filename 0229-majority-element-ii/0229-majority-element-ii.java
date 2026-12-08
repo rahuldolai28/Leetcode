@@ -1,8 +1,11 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        ArrayList<Integer> ans = new ArrayList<>();
+        List<Integer> ans = new ArrayList<>();
+        // extended boyer moore voting algorithm
         int threshold = nums.length / 3;
-        int c1 = 0, c2 = 0, count1 = 0, count2 = 0;
+        int c1 = nums[0];
+        int c2 = 0;
+        int count1 = 0, count2 = 0;
         for (int n : nums) {
             if (n == c1) {
                 count1++;
@@ -10,10 +13,10 @@ class Solution {
                 count2++;
             } else if (count1 == 0) {
                 c1 = n;
-                count1 = 1;
+                count1++;
             } else if (count2 == 0) {
                 c2 = n;
-                count2 = 1;
+                count2++;
             } else {
                 count1--;
                 count2--;
@@ -22,17 +25,18 @@ class Solution {
         count1 = 0;
         count2 = 0;
         for (int n : nums) {
-            if (c1 == n)
+            if (n == c1) {
                 count1++;
-            else if (c2 == n)
+            } else if (n == c2) {
                 count2++;
+            }
         }
-        if (count1 > threshold)
+        if (count1 > threshold) {
             ans.add(c1);
-        if (count2 > threshold)
+        }
+        if (count2 > threshold) {
             ans.add(c2);
-
+        }
         return ans;
-
     }
 }
