@@ -1,36 +1,23 @@
 class Solution {
     public int trap(int[] height) {
-        int leftMax[] = new int[height.length];
-        int rightMax[] = new int[height.length];
-        int temp = 0;
-        //leftmax
-        for(int i = 0; i < height.length; i++){
-            if(i==0){
-                temp = height[i];
-                leftMax[i] = temp;
-            }else{
-                temp = Math.max(temp, height[i-1]);
-                leftMax[i] = temp;
+        int n = height.length;
+        int left[] = new int[n];
+        int right[] = new int[n];
+        for (int i = 0; i < n; i++) {
+            if (i == 0) {
+                left[i] = 0;
+                right[n - 1 - i] = 0;
+            } else {
+                left[i] = Math.max(left[i - 1], height[i - 1]);
+                right[n - 1 - i] = Math.max(right[n - i], height[n - i]);
             }
         }
-        //rightmax
-        for(int i = height.length -1 ; i>=0; i--){
-            if(i == height.length -1){
-                temp = height[i];
-                rightMax[i] = temp; 
-            }else{
-                temp = Math.max(temp, height[i+1]);
-                rightMax[i] = temp;
+        int sum = 0;
+        for (int i = 0; i < n; i++) {
+            if (height[i] < left[i] && height[i] < right[i]) {
+                sum = sum + Math.min(left[i], right[i]) - height[i];
             }
         }
-        //calculate
-        int water = 0;
-        for(int i = 0; i< height.length; i++){
-            temp = Math.min(leftMax[i],rightMax[i]) - height[i];
-            if(temp>0){
-                water += temp;
-            }
-        }
-        return water;
+        return sum;
     }
 }
