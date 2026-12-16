@@ -1,22 +1,22 @@
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
-        int i = m + n - 1;
-        int first = m - 1;
-        int second = n - 1;
-        while (first >= 0 && second >= 0) {
-            if (nums1[first] < nums2[second]) {
-                nums1[i] = nums2[second];
-                second--;
-            } else {
-                nums1[i] = nums1[first];
-                first--;
+        int e1 = m-1;
+        int e2 = n-1;
+        int e = m+n-1;
+        while( e1 >= 0 && e2 >=0 ){
+            if( nums1[e1] > nums2[e2] ){
+                nums1[e] = nums1[e1];
+                e1--;
+            }else{
+                  nums1[e] = nums2[e2];
+                e2--;
             }
-            i--;
+            e--;
         }
-        while (second >= 0) {
-            nums1[i] = nums2[second];
-            i--;
-            second--;
+        while(e2 >= 0 ){
+            nums1[e] = nums2[e2];
+            e--;
+            e2--;
         }
     }
 }
